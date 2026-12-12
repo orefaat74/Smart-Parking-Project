@@ -1,0 +1,17 @@
+{
+  "name": "smart-parking-project",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "test": "playwright test",
+    "test:api": "playwright test --project=api",
+    "test:ui": "playwright test --project=desktop --project=mobile",
+    "test:fresh": "node scripts/test-stack.mjs",
+    "report:pdf": "node scripts/generate-report.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0"
+  }
+}

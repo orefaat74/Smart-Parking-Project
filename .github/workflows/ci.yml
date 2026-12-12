@@ -1,0 +1,51 @@
+name: Build and test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  integration:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            backend/package-lock.json
+            frontend/package-lock.json
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install backend dependencies
+        run: npm ci --prefix backend
+      - name: Test password, session, and input handling
+        run: npm test --prefix backend
+      - name: Install browser
+        run: npx playwright install --with-deps chromium --only-shell
+      - name: Build and start all containers
+        run: docker compose up --build --wait --wait-timeout 180
+      - name: Test API and desktop/mobile browser flows
+        run: npm test
+        env:
+          TEST_DATABASE_CONTAINER: parkside-database-1
+      - name: Show container logs
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Upload browser test results
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: parking-test-results
+          path: |
+            playwright-report/
+            test-results/
+      - name: Stop containers
+        if: always()
+        run: docker compose down --volumes

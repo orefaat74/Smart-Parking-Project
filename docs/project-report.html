@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Smart Parking Management System — Project Report Template</title>
+  <style>
+    @page{size:A4;margin:18mm 18mm 20mm}*{box-sizing:border-box}body{font:10.5pt/1.65 Arial,sans-serif;color:#293e34;max-width:820px;margin:36px auto;padding:0 30px}h1{font-size:31pt;line-height:1.15;letter-spacing:-1px;margin:24px 0 14px}h2{font-size:17pt;margin:28px 0 12px;color:#254d37}h3{font-size:12pt;margin:20px 0 8px}p{margin:8px 0 13px}strong{color:#294d35}.eyebrow{letter-spacing:3px;font-size:9pt;color:#83916b}.cover{padding-top:35px}.subtitle{color:#7b886d;font-size:14pt}.notice{background:#f5f0df;border:1px solid #e7d9a9;padding:14px 18px;border-radius:6px;font-size:10pt;margin:24px 0}.note{background:#eff3e8;border-left:3px solid #9ab274;padding:12px 16px}.placeholder{background:#fff0c8;color:#70572b;font-style:italic}.page{break-before:page}table{border-collapse:collapse;width:100%;font-size:9.5pt;margin:15px 0 22px}th{background:#edf2e6;text-align:left;color:#4a633b}th,td{padding:9px 10px;border:1px solid #dfe6d6;vertical-align:top}code{background:#f2f5ed;padding:2px 4px;font-size:9pt}pre{background:#f2f5ed;border:1px solid #e3e9da;padding:12px;font-size:8.5pt;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}ul,ol{padding-left:21px}.diagram{display:flex;align-items:center;justify-content:center;gap:12px;margin:26px 0;font-size:10pt}.diagram>div{border:1px solid #cfddbf;background:#f0f5e6;padding:15px;text-align:center;border-radius:7px}.diagram small{display:block;color:#8b997b;font-size:8pt}.evidence{border:1px dashed #c6d1ba;padding:18px;color:#8d997e;min-height:70px;margin:14px 0}.footer-note{font-size:9pt;color:#89977a}a{color:#487445}tr,pre,.notice,.note,.diagram,.evidence{break-inside:avoid}h2,h3{break-after:avoid}@media print{body{margin:0;padding:0;max-width:none}.cover{padding-top:12mm}.notice{font-size:9pt}a{color:inherit;text-decoration:none}}
+    @media print{body{font-size:9.5pt;line-height:1.5}h2{font-size:16pt;margin:22px 0 10px}h3{font-size:11pt;margin:16px 0 7px}p{margin:7px 0 10px}table{font-size:8.8pt;margin:12px 0 17px}th,td{padding:7px 8px}pre{font-size:8pt;line-height:1.5;padding:10px}code{font-size:8.3pt}.notice{padding:12px 15px;margin:18px 0}.diagram{margin:19px 0}.evidence{min-height:60px;padding:15px}.footer-note{font-size:8.2pt}}
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="eyebrow">COURSE PROJECT · REPORT TEMPLATE</div>
+    <h1>Mini Smart Parking<br>Management System</h1>
+    <p class="subtitle">Parkside · A space for you.</p>
+    <div class="notice"><strong>Complete before submission.</strong> This document is an implementation report template. Replace all highlighted team and contribution fields, add your actual Kubernetes deployment evidence, and verify the report against your final project. Each student must submit their own completed PDF. No student identities or deployment results have been invented.</div>
+    <h2>1. Team information</h2>
+    <p><strong>Project title:</strong> Mini Smart Parking Management System (Parkside)</p>
+    <p><strong>Course / section:</strong> <span class="placeholder">[Enter course and section]</span><br><strong>Instructor:</strong> <span class="placeholder">[Enter instructor]</span><br><strong>Submission date:</strong> <span class="placeholder">[Enter date]</span><br><strong>Submitted by:</strong> <span class="placeholder">[Your name and student ID]</span></p>
+    <table><thead><tr><th>Member</th><th>Full name</th><th>Student ID</th></tr></thead><tbody><tr><td>1</td><td class="placeholder">[Full name]</td><td class="placeholder">[Student ID]</td></tr><tr><td>2</td><td class="placeholder">[Full name]</td><td class="placeholder">[Student ID]</td></tr><tr><td>3</td><td class="placeholder">[Full name]</td><td class="placeholder">[Student ID]</td></tr><tr><td>4 (if applicable)</td><td class="placeholder">[Full name or remove row]</td><td class="placeholder">[Student ID or remove row]</td></tr></tbody></table>
+    <p class="footer-note">The assignment requires a team of exactly 3 or 4 students. The complete project must be available for the Week 13 discussion.</p>
+  </section>
+
+  <section class="page">
+    <h2>2. Project implementation</h2>
+    <h3>2.1 Goal and behavior</h3>
+    <p>The system lets users browse parking spaces, register, reserve immediately, and release when leaving. It also supports saved vehicles, future bookings with check-in/cancellation, planned departures and extensions, searchable history with CSV export, profile/password settings, and notifications. The dashboard refreshes every five seconds. Administrators manage maintenance, session assistance, account roles, audit events, and an arrivals chart.</p>
+    <p>The database initially contains 24 spaces across zones A, B, and C. A01/A02 are accessible; B07/B08 offer EV charging. One active session is allowed per account. Future bookings last 30 minutes–12 hours, start within 30 days, and cannot overlap for a driver or space. The first account is admin; later accounts are drivers. Accounts and parking data persist across container recreation.</p>
+    <h3>2.2 Main development steps</h3>
+    <ol><li>Read the supplied course PDF and map the required frontend, backend, database, Docker, and Kubernetes components.</li><li>Define relational tables and constraints, then add automatic schema initialization and idempotent parking-space seeding.</li><li>Implement registration, login, cookie sessions, parking APIs, owner-only release, and reservation history.</li><li>Build a responsive React dashboard with an interactive lot map, filters, authentication dialogs, a current-reservation ticket, and activity view.</li><li>Create production Dockerfiles and a Compose stack with health checks, environment defaults, separate networks, and persistent data.</li><li>Add Docker Desktop Kubernetes resources for the database, two backend replicas, frontend, Services, configuration, and storage.</li><li>Add automated checks for authentication, validation, ownership, concurrent requests, browser workflows, and mobile layouts.</li><li><span class="placeholder">[Team: describe your actual review, deployment, discussion preparation, and any modifications.]</span></li></ol>
+    <h3>2.3 Architecture</h3>
+    <div class="diagram"><div>Frontend<small>React + Nginx · :8080</small></div><span>→ API →</span><div>Backend<small>Node.js + Express · :3000</small></div><span>→ SQL →</span><div>Database<small>PostgreSQL · :5432</small></div></div>
+    <p>The browser requests relative <code>/api</code> URLs. Nginx proxies those requests to the backend container, which alone reads or writes the database. The browser never connects directly to PostgreSQL. This also avoids hard-coded browser API hosts and separate CORS configuration.</p>
+  </section>
+
+  <section class="page">
+    <h2>3. Frontend, backend, and database</h2>
+    <h3>3.1 Frontend</h3>
+    <p>React 19/Vite renders a visual map with available, occupied, booked, and maintenance states, filters, and the current session ticket. Dedicated pages manage vehicles, booking windows, searchable/paginated history and CSV exports, profile/password settings, and lot administration. Notifications display booking/security updates. Admin charts show seven days of arrivals. Dialogs support keyboard focus and Escape; responsive layouts support desktop/mobile. Fonts and artwork are bundled.</p>
+    <h3>3.2 Backend</h3>
+    <p>The backend uses Node.js 24 and Express 5. It validates inputs, normalizes email and vehicle plate values, hashes passwords using salted scrypt, and creates random session tokens. Only token hashes are stored. Sessions use HttpOnly, SameSite cookies and are persisted in PostgreSQL so they survive backend restarts and work across replicas.</p>
+    <p>Protected routes enforce ownership and admin roles. Email changes require the current password; password changes revoke other devices. Parameterized queries, origin checks, request limits, and safe errors protect inputs. Administrative actions require appropriate roles and are audited. CSV output escapes formula prefixes. <code>/api/health</code> checks database readiness and <code>/api/live</code> checks process liveness.</p>
+    <p>API groups cover authentication, current/future availability, parking sessions and searchable history/export, bookings/check-in, vehicles, account settings, notifications, and administration. See <code>docs/api.md</code> for endpoint paths, parameters, and examples.</p>
+    <h3>3.3 Database</h3>
+    <table><thead><tr><th>Tables</th><th>Stored information</th></tr></thead><tbody><tr><td>users, sessions</td><td>Account, role, salted password hash, session digest and expiry</td></tr><tr><td>parking_slots, reservations</td><td>Space type/maintenance, plate, arrival, planned and actual departure</td></tr><tr><td>vehicles, bookings</td><td>Saved/default vehicles, scheduled windows, check-in reference</td></tr><tr><td>notifications, audit_events</td><td>Driver updates/read state and administrative change records</td></tr><tr><td>schema_migrations</td><td>Applied versioned upgrades</td></tr></tbody></table>
+    <p>A transaction advisory lock serializes parking changes across replicas, checking live sessions, booking windows, and maintenance. Partial unique indexes additionally enforce one live session per space/account. Ordered migrations preserve older data. Estimated departure never automatically releases a parked car; overstays block check-in until release.</p>
+  </section>
+
+  <section class="page">
+    <h2>4. Docker and Docker Compose</h2>
+    <h3>4.1 Dockerfiles</h3>
+    <p><code>backend/Dockerfile</code> starts from Node 24 Alpine, installs locked production dependencies with <code>npm ci --omit=dev</code>, copies the API source, and runs as the non-root node user on port 3000.</p>
+    <p><code>frontend/Dockerfile</code> uses a multi-stage build. A Node stage installs locked dependencies and produces static assets with Vite. The final Nginx Alpine stage contains those assets and an environment-driven proxy template. Nginx serves the site on port 8080 and forwards API requests to the backend.</p>
+    <h3>4.2 Compose services and startup</h3>
+    <table><thead><tr><th>Service</th><th>Configuration</th></tr></thead><tbody><tr><td>database</td><td>PostgreSQL 16 Alpine, readiness check, named data volume, internal data network</td></tr><tr><td>backend</td><td>Built API image, database environment variables, non-root runtime, health check, automatic initialization</td></tr><tr><td>frontend</td><td>Built React/Nginx image, backend host/port variables, only published host port</td></tr></tbody></table>
+    <p>Compose waits for PostgreSQL health before the backend and API health before Nginx. The backend automatically initializes the schema/spaces and applies tracked migrations. An advisory lock serializes upgrades across replicas. The first account becomes admin without shared credentials. Existing accounts, sessions, and history survive upgrade. No manual SQL or host Node/PostgreSQL installation is needed.</p>
+    <h3>4.3 Volumes and networks</h3>
+    <p>The named volume <code>parking-data</code> mounts at PostgreSQL's data directory. It retains users, sessions, and reservations when containers are stopped or recreated. <code>docker compose down</code> retains it, while <code>docker compose down --volumes</code> intentionally deletes it.</p>
+    <p>The web network connects Nginx and Express. The internal data network connects Express and PostgreSQL. Only the frontend publishes a host port, defaulting to 8080. Container DNS resolves the service names <code>backend</code> and <code>database</code>.</p>
+    <h3>4.4 Environment variables</h3>
+    <p>Working local defaults are defined in Compose, so an .env file is optional. <code>APP_PORT</code> changes the website port. <code>POSTGRES_DB</code>, <code>POSTGRES_USER</code>, and <code>POSTGRES_PASSWORD</code> configure PostgreSQL and are passed to the API through PG variables. <code>SESSION_TTL_HOURS</code> controls session duration; <code>COOKIE_SECURE</code> enables secure cookies for HTTPS. The default password is for a local course demonstration and should be replaced for external hosting.</p>
+    <pre>docker compose config --quiet
+docker compose up --build
+docker compose up --build --wait --wait-timeout 180
+docker compose ps
+docker compose logs -f
+docker compose down</pre>
+  </section>
+
+  <section class="page">
+    <h2>5. Docker Desktop Kubernetes</h2>
+    <div class="notice"><strong>Deployment evidence required.</strong> The repository provides manifests and the procedure below. Complete this section with the cluster and commands you actually used. Rendering YAML is not evidence that a cluster deployment succeeded.</div>
+    <h3>5.1 Deployment procedure</h3>
+    <p>Enable Kubernetes in Docker Desktop and wait for the docker-desktop context to become ready. Build both application images using Compose. With the kubeadm/shared local image store, the cluster can normally use the locally built images. With a separate kind node image store, load the images into the appropriate cluster as described in docs/kubernetes.md.</p>
+    <pre>docker compose build
+kubectl --context docker-desktop get nodes
+kubectl --context docker-desktop apply -k k8s
+kubectl --context docker-desktop -n smart-parking rollout status statefulset/database --timeout=180s
+kubectl --context docker-desktop -n smart-parking rollout status deployment/backend --timeout=180s
+kubectl --context docker-desktop -n smart-parking rollout status deployment/frontend --timeout=180s
+kubectl --context docker-desktop -n smart-parking get pods,services,pvc</pre>
+    <p>Open <code>http://localhost:30080</code>. If NodePort access is unavailable on the host, forward the frontend Service with <code>kubectl --context docker-desktop -n smart-parking port-forward service/frontend 8081:80</code> and open <code>http://localhost:8081</code>.</p>
+    <h3>5.2 Orchestration configuration</h3>
+    <p>The smart-parking Namespace groups the resources. A ConfigMap supplies configuration and a Secret supplies the local database password. A PostgreSQL StatefulSet uses a 1 GiB persistent volume claim. A backend Deployment runs two replicas with resource limits and startup, readiness, and liveness probes. A frontend Deployment serves Nginx, and Services provide database DNS, API load balancing, and NodePort access. The Kubernetes database uses storage separate from Compose.</p>
+    <pre>kubectl --context docker-desktop -n smart-parking scale deployment/backend --replicas=3
+kubectl --context docker-desktop -n smart-parking get pods -o wide
+kubectl --context docker-desktop -n smart-parking scale deployment/backend --replicas=2</pre>
+    <div class="evidence"><span class="placeholder">[Insert your Docker Desktop version, Kubernetes provisioner, deployment date, commands/output, screenshots of ready Pods/Services/PVC, application access, and scaling results.]</span></div>
+  </section>
+
+  <section class="page">
+    <h2>6. Verification and results</h2>
+    <p>The repository includes backend checks and Playwright API/desktop/mobile tests for parking, booking races, check-in/overstay, vehicles, profile/password changes, export, notifications, maintenance, and role protection. The isolated test runner uses two backend replicas and removes its temporary stack afterward. GitHub Actions is configured to run the checks on Ubuntu; local results are recorded in <code>docs/verification.md</code>.</p>
+    <table><thead><tr><th>Scenario</th><th>Expected behavior</th><th>Team result</th></tr></thead><tbody><tr><td>Fresh Compose startup</td><td>Three healthy services, 24 spaces</td><td class="placeholder">[Result + evidence]</td></tr><tr><td>Register and sign in/out</td><td>Account validation, persistent session, revoked logout</td><td class="placeholder">[Result]</td></tr><tr><td>Reserve and release</td><td>Available → occupied → available</td><td class="placeholder">[Result]</td></tr><tr><td>Two drivers, same space</td><td>One succeeds, the other receives a conflict</td><td class="placeholder">[Result]</td></tr><tr><td>Release another user's reservation</td><td>Rejected without changing the reservation</td><td class="placeholder">[Result]</td></tr><tr><td>Container recreation</td><td>Users, sessions, and reservations persist</td><td class="placeholder">[Result]</td></tr><tr><td>Desktop/mobile browsers</td><td>Filters, dialogs, map, and activity usable</td><td class="placeholder">[Result]</td></tr><tr><td>Kubernetes deployment</td><td>Ready workloads, retained data, reachable app</td><td class="placeholder">[Result + evidence]</td></tr></tbody></table>
+    <pre>npm ci
+npx playwright install chromium --only-shell
+npm ci --prefix backend
+npm test --prefix backend
+npm run test:fresh</pre>
+  </section>
+
+  <section class="page">
+    <h2>7. Individual contributions</h2>
+    <p>Each team member must explain their own work. Use the table for an overview and write a short first-person explanation below it. Record work actually completed, including design, implementation, debugging, review, tests, deployment, or documentation.</p>
+    <table><thead><tr><th>Student name / ID</th><th>Specific contribution</th><th>Files / evidence</th></tr></thead><tbody><tr><td class="placeholder">[Member 1]</td><td class="placeholder">[Actual work]</td><td class="placeholder">[Files, commits, demo evidence]</td></tr><tr><td class="placeholder">[Member 2]</td><td class="placeholder">[Actual work]</td><td class="placeholder">[Evidence]</td></tr><tr><td class="placeholder">[Member 3]</td><td class="placeholder">[Actual work]</td><td class="placeholder">[Evidence]</td></tr><tr><td class="placeholder">[Member 4, if applicable]</td><td class="placeholder">[Actual work or remove row]</td><td class="placeholder">[Evidence]</td></tr></tbody></table>
+    <div class="evidence"><span class="placeholder">[Submitting student's explanation: I worked on… The main challenge was… I verified my work by…]</span></div>
+    <h3>References</h3>
+    <p class="footer-note">Original assignment: Mini_Smart_Parking_Project.pdf. Repository documentation: README.md, docs/architecture.md, docs/api.md, docs/kubernetes.md, docs/testing.md. Technology documentation: docker.com, kubernetes.io, nodejs.org, expressjs.com, postgresql.org, react.dev, vite.dev, playwright.dev.</p>
+  </section>
+</body>
+</html>

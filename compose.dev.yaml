@@ -1,0 +1,6 @@
+# Optional database access for development without containers for Node/React.
+# docker compose -f compose.yaml -f compose.dev.yaml up -d database
+services:
+  database:
+    ports:
+      - '127.0.0.1:5432:5432'

@@ -1,0 +1,24 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: parking-config
+  namespace: smart-parking
+data:
+  PGHOST: database
+  PGPORT: '5432'
+  PGDATABASE: parking
+  PGUSER: parking
+  SESSION_TTL_HOURS: '168'
+  COOKIE_SECURE: 'false'
+  BACKEND_HOST: backend
+  BACKEND_PORT: '3000'
+---
+# Local course/demo defaults. Replace this password before an external deployment.
+apiVersion: v1
+kind: Secret
+metadata:
+  name: parking-secret
+  namespace: smart-parking
+type: Opaque
+stringData:
+  database-password: parking_local_dev
